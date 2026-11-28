@@ -60,6 +60,15 @@ Discrete measurements cannot guarantee observing a short-lived 0.1 °C excursion
 between samples. Smaller deltas, shorter measurement intervals and shorter
 heartbeats generally consume more battery.
 
+The 60-second default halves scheduled measurements compared with the original
+30-second candidate while keeping the 0.1 °C report threshold. It was chosen as
+a compromise, since minute-resolution indoor observations already showed some
+changes above that threshold within one minute. Those observations came from a
+reference sensor and cannot establish a safe maximum interval for every room.
+The 300-second temperature heartbeat serves a separate purpose: it makes stable
+readings observable without lowering the change threshold. Estimate battery
+life from measured current and wake activity on a release build.
+
 ## Writing settings
 
 For a device named `my_sensor`, publish to `zigbee2mqtt/my_sensor/set`:
